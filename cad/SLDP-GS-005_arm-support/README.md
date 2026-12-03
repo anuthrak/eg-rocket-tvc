@@ -10,6 +10,6 @@ underside (35 mm above the desk) and is brought up to just-snug with 1 mm / 2 mm
 | 2 | `SLDP-GS-005_2_shim_1mm_print.stl`, `..._2mm_...` | flat (thickness engraved) |
 
 Place it under the arm between the base front and the arm flange, as close to the desk edge as it fits, clear of
-the GS-004 foot. Double-sided tape under the block and between shims.
+the GS-004 saddle. Double-sided tape under the block and between shims.
 
 Regenerate: `python source/SLDP-GS-005_arm_support.py` (CadQuery).

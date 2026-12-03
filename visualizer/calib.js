@@ -238,7 +238,7 @@ export function initCalib({ send, link }) {
     $('calConfirm').hidden = !confirming;
     if (!cfg) return;
 
-    const pinX = cfg.swap ? 'D10' : 'D9', pinY = cfg.swap ? 'D9' : 'D10';
+    const pinX = cfg.swap ? 'D7' : 'D6', pinY = cfg.swap ? 'D6' : 'D7';
     // Step 1
     setText('cxVal', cfg.xc + '°'); setText('cyVal', cfg.yc + '°');
     setText('cxPin', pinX); setText('cyPin', pinY);
@@ -290,7 +290,7 @@ export function initCalib({ send, link }) {
     setText('svXc', cfg.xc + '°'); setText('svYc', cfg.yc + '°');
     setText('svXd', cfg.xd > 0 ? 'Normal' : 'Reversed'); setText('svYd', cfg.yd > 0 ? 'Normal' : 'Reversed');
     setText('svTx', sdeg(cfg.tx)); setText('svTy', sdeg(cfg.ty));
-    setText('svPins', cfg.swap ? 'D10 = X · D9 = Y' : 'D9 = X · D10 = Y');
+    setText('svPins', cfg.swap ? 'D7 = X · D6 = Y' : 'D6 = X · D7 = Y');
     const perAxis = cfg.spgy != null;
     if (document.activeElement !== $('calSpgX')) $('calSpgX').value = cfg.spg;
     if (document.activeElement !== $('calSpgY')) $('calSpgY').value = perAxis ? cfg.spgy : cfg.spg;

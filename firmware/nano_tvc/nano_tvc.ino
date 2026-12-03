@@ -14,9 +14,9 @@
 //
 // Axes (rocket body frame, same as the drawings: z = rocket axis up, +X = toward the 2X M3 TVC mount
 // screws at body 0°, +Y = 90° from that). Servos are named by the direction they tilt the nozzle:
-//   X servo (D9)  tilts the nozzle toward ±X, correcting a lean toward ±X ("pitch" in the visualizer).
+//   X servo (D6)  tilts the nozzle toward ±X, correcting a lean toward ±X ("pitch" in the visualizer).
 //                 It rotates the gimbal about drawing AXIS Y (inner gimbal, SLDP-TVC-001 item 2).
-//   Y servo (D10) tilts the nozzle toward ±Y, correcting a lean toward ±Y ("yaw" in the visualizer).
+//   Y servo (D7)  tilts the nozzle toward ±Y, correcting a lean toward ±Y ("yaw" in the visualizer).
 //                 It rotates the motor tube about drawing AXIS X (SLDP-TVC-001 item 3).
 // The MPU6050 can be mounted in any orientation (it sits on the vertical breadboard of the sled):
 // LEVEL detects which sensor axis points up the rocket, and SET ROT turns the sensor's X/Y about that
@@ -35,7 +35,7 @@
 //                     CFG,xc,yc,xd,yd,tx,ty,spgX,swap,<SAVED|UNSAVED|DEFAULT>,up,rot,spgY   (spgY: v1.11.0+)
 //   SET <key> <val>   keys: XC YC (servo centre, deg)  XD YD (direction ±1)  TX TY (level trim, deg)
 //                           SPGX SPGY (linkage ratio per servo: servo deg per gimbal deg; SPG sets both)
-//                           SWAP (0/1: swap the D9/D10 roles)
+//                           SWAP (0/1: swap the D6/D7 roles)
 //                           UP (sensor axis pointing up: 1/2/3 = X/Y/Z, negative = minus)
 //                           ROT (0-3: turn the sensor's X/Y by 90° steps about the up axis)
 //   LEVEL             rocket upright and still: detect the up axis, capture TX/TY
@@ -92,11 +92,11 @@
 // a tilt beyond ABORT_TILT or any mode change. After a cut it stays off until ARM. (FREE only affects flight mode.)
 
 // Printed at boot; the visualizer shows it in the LINK table. Bump with CHANGELOG.md.
-const char FW_VERSION[] = "1.16.1";
+const char FW_VERSION[] = "1.16.2";
 
 // ===================== DEFAULTS =====================
-const int X_SERVO_PIN = 9;
-const int Y_SERVO_PIN = 10;
+const int X_SERVO_PIN = 6;                  // v1.16.2: was D9 (D10 gave no signal on the rig Nano)
+const int Y_SERVO_PIN = 7;                  // v1.16.2: was D10
 const int ESC_PIN = 3;                      // ESC signal (white/yellow); ESC ground to Nano GND
 const int ESC_MIN_US = 1000, ESC_MAX_US = 2000;   // ESC throttle range: 0 % and 100 %
 const int   X_CENTER = 90, Y_CENTER = 90;   // servo angle with the nozzle dead straight (deg)

@@ -7,8 +7,8 @@ firmware (`firmware/nano_tvc/nano_tvc.ino`), so you can try the controller and t
 |---|---|---|
 | MPU-6050 SDA / SCL | A4 / A5 | I²C, address 0x68 |
 | MPU-6050 VCC / GND | Nano 5V / GND | the IMU is the only thing on the Nano's 5V pin |
-| X servo signal (blue horn) | D9 | tilts the nozzle toward ±X |
-| Y servo signal (orange horn) | D10 | tilts the nozzle toward ±Y |
+| X servo signal (blue horn) | D6 | tilts the nozzle toward ±X |
+| Y servo signal (orange horn) | D7 | tilts the nozzle toward ±Y |
 | ESC signal (grey horn, stand-in) | D3 | Wokwi has no ESC or motor; the horn angle shows the throttle pulse |
 | All grounds | GND | one common ground, as on the bench |
 

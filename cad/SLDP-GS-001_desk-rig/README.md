@@ -1,4 +1,40 @@
-# SLDP-GS-001 Desk rig (Rev C)
+# SLDP-GS-001 Desk rig (Rev D)
+
+**Rev D (2026-12-02): ball-bearing pivots.** Each of the 4 pivots keeps the Rev C screw-in layout (M3 x 12 threads into the
+outer part from outside, its tip is the axle), but the tip now runs in the bore of a **683ZZ bearing (3 x 7 x 3)** pressed
+into the inner part, instead of turning in a plain printed hole. The inner race stays still on the screw; the outer race
+turns with the moving part, so all the motion is rolling. Expected pivot friction ~10-25x lower than Rev C (estimate:
+measure it, see the plan doc).
+
+| What | Rev D change |
+|---|---|
+| Item 1 collar | 683ZZ pocket Ø7.0 x 3 in the outer face of each post (+ floor relief Ø5.2 x 0.4, Ø3.4 thru) |
+| Item 3 middle ring | 683ZZ pocket in each outer boss; ring and bosses 1.5 lower at the bottom (3 mm wall under the bearing) |
+| Item 13 (new, purchased) | 4x 683ZZ, metal shields (ZZ). Not 2RS |
+| Item 14 (new, printed) | 4x spacer ring Ø4.4 / Ø3.3 x 0.85 between the outer part and the bearing inner race (axial play 0.15 per pivot) |
+| Item 0B (new, printed) | pocket-fit coupon: Ø6.9 / 7.0 / 7.1 pockets. Print it first; set `BRG_FIT` from it |
+| Items 2, 4, 5, 6 | unchanged (Rev C) |
+
+Clearance (`source/sweep_revd.py`, same method as `sweep_check.py`): rocket + collar to items 4/5/6 6.5 mm minimum through
+±29° at pivot 200-270 (as Rev C); rocket to the lowered item 3 10.7 mm; bearing faces 1.0 mm from the opposite part (the
+spacer takes 0.85); stops still engage at 29.75° on all 4 pivots.
+
+**Rev D print list:** 0B coupon (~10 min, on its side) → item 1 collar → item 3 middle ring → 6x item 14 (0.15 mm layers
+if you can). Reuse items 2, 4, 5, 6 and the 5x M3 x 12.
+
+**Rev D assembly (each pivot the same, inside out):** press item 13 into the inner part on its outer race, flush → a dab of
+grease, item 14 on the bearing's inner race → bring the outer part up, holes in line → drive item 7 from outside through
+the outer part and item 14 into the bearing bore, head down in the counterbore → swing to both stops: free, no rattle.
+Order on the rig: bearings into items 1 and 3 → item 1 on the body (loose) → item 3 over it (inner axis) → item 4 (outer
+axis) → item 2. Drawing sheets 4 (details) and 5 (exploded).
+
+New files: `SLDP-GS-001_desk_rig.pdf` (5 sheets), `SLDP-GS-001_desk_rig_revD_assembly.step`,
+`SLDP-GS-001_0B-bearing-pocket-coupon*`, `SLDP-GS-001_14-spacer-ring*`, `SLDP-GS-001_revD_exploded_render.png`;
+regenerated `SLDP-GS-001_1-collar*` and `SLDP-GS-001_3-middle-ring*`.
+
+---
+
+## Rev C (2026-11-22), still valid except where Rev D says otherwise
 
 A 2-axis gimbal that holds the rocket at its CG on the edge of a desk, so the TVC can be tested with the EDF running.
 The rocket can tilt ±30° in any direction (hard stops) but cannot roll.

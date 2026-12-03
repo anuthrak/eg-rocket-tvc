@@ -62,7 +62,8 @@ Known drawing note: TVC-001 lists Ø1 music-wire pushrods; the team uses the 1.2
 - **Intake vents:** 4× 12×32 obround at 136 mm (fan needs air from above).
 - **Sled:** 100 mm tall, Ø75.8, in a 104 mm clear bay at 229–329 mm, 4× M3×8; inserted into part B from below.
   The MPU-6050 sits at the bottom of the vertical breadboard, as drawn on SLDP-AV-001.
-- **Mass / CG:** ~598 g total (estimate), CG ~240 mm from tail, IMU ~249 mm; lever arm 183 mm;
+- **Mass / CG:** 648 g measured Dec 1 with ballast (6-7 of the largest coins in the nose + 2 on the body; ~598 g
+  design estimate without), CG ~240 mm from tail (estimate), IMU ~249 mm; lever arm 183 mm;
   I_cg ≈ 0.017 kg·m²; ~185 °/s² authority at 8° and 220 g.
 - **Fins** clocked at 45/135/225/315° so holes, vents and window sit between them.
 
@@ -70,8 +71,8 @@ Known drawing note: TVC-001 lists Ø1 music-wire pushrods; the team uses the 1.2
 - Rocket body frame, as in the drawings: z = rocket axis (up), **+X = toward the 2× M3 TVC mount screws (body 0°)**,
   +Y = 90° from that.
 - Drawings name the **pivot** axes: axis X = motor tube pin (TVC-001 item 3), axis Y = inner gimbal pin (item 2).
-- Firmware and visualizer name the **servos by the direction they tilt the nozzle**: the X servo (D9) tilts it
-  toward ±X and corrects a lean toward ±X, so it drives the inner gimbal (pivot axis Y). The Y servo (D10) drives
+- Firmware and visualizer name the **servos by the direction they tilt the nozzle**: the X servo (D6) tilts it
+  toward ±X and corrects a lean toward ±X, so it drives the inner gimbal (pivot axis Y). The Y servo (D7) drives
   the motor tube (pivot axis X). Calibration can swap the pins if they're wired the other way round.
 - The IMU's own axes don't need to line up with anything: firmware v1.3.0 maps them to the rocket frame
   (Level finds which sensor axis is up; the sensor step turns X/Y to match).
@@ -154,7 +155,7 @@ tune, silence); D3 → ESC → motor works; fan starts at **15 %** (1150 µs), s
 do. Spun backwards at first: swapped 2 of the 3 motor wires, now blows out the tail (label the joints).
 Bench wiring (battery pack retired): 12 V → ESC (XT60); ESC BEC 5.5 V (thin red) → + rail → both servos;
 Nano on USB (power + visualizer link); MPU VCC on the Nano 5V pin only; one common ground rail (ESC, servos,
-Nano, MPU); D3 ESC, D9 X servo, D10 Y servo. The servos only have power with the 12 V on, even with the motor off.
+Nano, MPU); D3 ESC, D6 X servo, D7 Y servo (D9/D10 until Dec 1; D10 gave no signal). The servos only have power with the 12 V on, even with the motor off.
 Never put the Nano 5V pin or VIN on the + rail: 5V clashes with USB (the ESC beeped continuously), and VIN needs
 7–12 V (at 5.5 V the Nano browns out and resets). Running without USB = 12 V to VIN from the thick supply wire,
 added with the kill-switch rewire. ESC and motor bullets don't match (joined by hand for now).
@@ -195,6 +196,50 @@ tower catch with the chopstick tower → full reusable mini mission.
   when it is apart for the EDF retainer. The 12 V cable alone made X overshoot and pushed Y over: routed with its weight on
   the rig, a slack loop to the rocket at pivot height near an outer pivot, both axes are neutral (stay where left). GS-001
   revision: a tether clip on the outer ring and an entry point at pivot height.
+- Dec 1: rocket weighs 648 g with 6-7 of the largest coins in the nose + 2 on the body. IT-3 (motor off, cable on the
+  GS-004 tower): near neutral on both axes, stays where it is left (releases stop 1-5° from where they start, on
+  the same side); the fitted CG numbers (X 4 mm / Y 15 mm below) are noise. X servo (MG90S) dead: runs to one end
+  even unloaded on a good D9 signal, likely from being left powered by the 4.5 V Showcase battery with the Nano off.
+  D10 gave no signal in a swap test (check the pin). Replace X, recalibrate, rerun ST-2. Only one servo supply at a
+  time; unplug the battery after Showcase.
+- Dec 2: X servo replaced (horn re-seated at servo 90, X centre 90; was 115). Servo signals moved to D6 (X) / D7 (Y),
+  firmware v1.16.2. The Dec 1 "D10 no signal" was the Y servo's red power lead unplugged, not the pin; tape the Y plug
+  (it came loose twice). ST-2 at 50 %, Kp 2.5 / Kd 0.9 / Ki 0.3: X 6/6 (recover ~0.6 s, ~0 % overshoot); Y stopped
+  ~2° short (pivot friction), pivot tips greased. **Ballast that works:** nose cap pocket full + 1 coin above it;
+  2 coins on the +X side and 2 coins at +X−Y (315°), both level with the top of the door (largest coins, as Dec 1). Slightly top
+  heavy: motor off it falls over, motor on (50 %) it returns near upright from pushes in every direction. X can't
+  recover from 20° (needs ~61° of the 62° servo travel at ratio 6.1); not required (ST-2 is 10°).
+  Showcase (live PID) at **60 %**, same gains: 4/5 pushes pass (median recovery 1.14 s, overshoot 20–28 %), including
+  +Y from 19.7° in 0.91 s; the one fail was a 27° −Y push that still came back (3.93 s). Hold 1.78° RMS over 30 s.
+  60 % is the demo setting (bigger pushes recovered); overshoot is near the 30 % limit, Kd 1.1 if it needs taming.
+  80 % (Kp 2.0 / Kd 0.9 / Ki 0.25) looked no better than 60 % (supply limit and/or uncalibrated ESC range). One more nose
+  coin than the ballast above: X can no longer recover, so **that ballast is the controllable limit** for this EDF and
+  mount (X stops at +10° gimbal). **Current setup (Commissioning):** that ballast, 60 %, Kp 2.5 / Kd 0.9 / Ki 0.3.
+  Motor off: Y neutral, X gently bottom heavy. Motor on: +Y recovers strongest; −Y recovers but struggles (not travel:
+  `GIM 0 -10` goes as far as `GIM 0 10`, so a small −Y lean or the cable); X recovers gently.
+- Dec 2 night: **cause of the weak −X / −Y sides found: intake air through the servo cutouts.** The two big servo
+  cutouts in part A face −X (mid body) and −Y (bottom, next to the EDF intake). With the motor on, intake air rushes in
+  sideways through them low on the rocket, pushing the tail toward +X/+Y and tipping the rocket toward −X/−Y; it scales
+  with throttle (why 80 % didn't help). Signs: in a calm 60 % hold the gimbal sat at about −5° on both axes (centres
+  100 / 95); −X / −Y pushes of 20°+ didn't come back even with the gimbal pinned at its limit.
+  CT-5 (8° gimbal, ramp to 60 %, thrust from the spec curve): from +Y lifts at 19 %; from −Y (cutout open) never lifts.
+  **−X A/B/A:** cutout taped 35.8 % / 153 g·mm (from 17.2°) → open 49.8 % / 531 g·mm (from 15.1°) → taped again
+  39.0 % / 219 g·mm (from 16.1°). Balance is neutral (tapping the rig motor off, it doesn't creep), so the 1–2° start
+  differences don't explain a ~3× torque difference.
+  Ruled out first: gains, IMU level, servo travel, pivot friction / binding, exhaust path and the tail shroud (nozzle
+  exits below it), EDF alignment, the cable (held off), the avionics door (taped, no change).
+  Also Dec 2: a re-level moved TX 1.86 → 4.31 and made −X worse; restored TX 1.86 / TY −6.99. Centres set to
+  **XC 123 / YC 120** to cancel the cutout force (gimbal then holds near 0°, hold ±0.8° RMS, +Y back from 27–31° in
+  ~1 s); with the cutouts taped they need re-measuring from the calm-hold gimbal angle. Custom gains 3.0 / 1.2 / 0.6
+  beat the defaults in Showcase (14/22 vs 6/24). Fix for the next print: close the servo cutouts (covers or a
+  ducted intake) so the EDF only breathes through the vents.
+  −Y with its side cutout taped (and the extra nose coin centred and taped) still never lifts by 60 % (13.4°, 14.0°,
+  9.7° rests): it comes ~1–2° off the stop by ~20 % and then barely moves, so the force holding it grows with throttle
+  like the TVC push (an intake force). The −Y cutout is the bottom one, open from underneath right beside the EDF
+  intake, so side tape can't close it: needs a printed cover or a ducted intake.
+  **−Y A/B:** side slot taped → ~2.2° / ~1.2° off the stop by 60 % (14.0° / 9.7° rests); tape removed → ~0° (15.3°
+  rest, pressed into the stop the whole ramp). So the −Y cutout is part of the −Y force too; what is left is most likely
+  the open ring around the motor tube at the tail.
 - EDF + ESC arrived: measure the duct OD (≤ 31.6 mm fits the Ø32 bore), real EDF dimensions, ESC location
   (assumed ~172 mm in part A) and design the EDF retainer.
 - Weigh every part and update COMPONENTS in the body model (real CG, mass).

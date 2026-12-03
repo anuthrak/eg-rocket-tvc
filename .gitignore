@@ -16,6 +16,7 @@ brag-output/
 /cad/*/*.pdf
 /cad/*/*.png
 /cad/*/*.svg
+/cad/*/*.3mf
 !/cad/vendor/**
 
 # Python

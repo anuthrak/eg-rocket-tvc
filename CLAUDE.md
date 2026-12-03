@@ -19,7 +19,7 @@ team notes), `archive/` (old iterations).
 
 ## Conventions
 - Axes: z = rocket axis up, +X = toward the 2× M3 TVC mount screws (body 0°). Drawings name pivot axes; firmware
-  and visualizer name servos by the direction they tilt the nozzle (X servo D9 = pivot axis Y / inner gimbal).
+  and visualizer name servos by the direction they tilt the nozzle (X servo D6 = pivot axis Y / inner gimbal).
 - File names: `SLDP-[AREA]-[NUM]_details` with hyphens; areas GA, ST, TVC, AV, GS, EL.
 - Visual/UI changes: feature branch → Vercel preview → user approves → merge to `main` → release (README).
 - Firmware: 100 Hz loop; compile with the Arduino IDE (board Arduino Nano, libs Adafruit MPU6050 + Servo).

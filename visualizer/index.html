@@ -412,9 +412,9 @@
         <!-- 1: servo centres -->
         <div class="cal-step" data-step="0">
           <p class="cal-p">Nudge each servo until the motor mount is dead straight. More than about 10° off? Pop the horn off and refit it one spline over first.</p>
-          <div class="cal-row x"><span class="cal-name">X servo<small id="cxPin">D9</small></span>
+          <div class="cal-row x"><span class="cal-name">X servo<small id="cxPin">D6</small></span>
             <button data-nudge="XC,-5">−5</button><button data-nudge="XC,-1">−1</button><b id="cxVal">—</b><button data-nudge="XC,1">+1</button><button data-nudge="XC,5">+5</button></div>
-          <div class="cal-row y"><span class="cal-name">Y servo<small id="cyPin">D10</small></span>
+          <div class="cal-row y"><span class="cal-name">Y servo<small id="cyPin">D7</small></span>
             <button data-nudge="YC,-5">−5</button><button data-nudge="YC,-1">−1</button><b id="cyVal">—</b><button data-nudge="YC,1">+1</button><button data-nudge="YC,5">+5</button></div>
           <div class="cal-acts"><button id="calCenter90">Reset both to 90°</button></div>
         </div>
@@ -446,13 +446,13 @@
         <div class="cal-step" data-step="3" hidden>
           <p class="cal-p">Test moves one servo the way the controller would if the rocket leaned toward +X (or +Y). The top of the motor should tilt toward that side, so its thrust pushes the base back under the rocket.</p>
           <div class="cal-dir x">
-            <div class="cal-dir-h"><span class="cal-name">X servo<small id="cdPinX">D9</small><small id="cdDirX">Normal</small></span>
+            <div class="cal-dir-h"><span class="cal-name">X servo<small id="cdPinX">D6</small><small id="cdDirX">Normal</small></span>
               <span id="cdStX" class="cal-res">Not tested</span><button id="calTestX">Test</button></div>
             <div class="cal-ans" id="calAnsX" hidden><button id="calOkX">Motor tilted to +X</button><button id="calFlipX">Tilted to −X</button><button id="calSwapX">Y servo moved</button></div>
             <p class="cal-note" id="cdNoteX"></p>
           </div>
           <div class="cal-dir y">
-            <div class="cal-dir-h"><span class="cal-name">Y servo<small id="cdPinY">D10</small><small id="cdDirY">Normal</small></span>
+            <div class="cal-dir-h"><span class="cal-name">Y servo<small id="cdPinY">D7</small><small id="cdDirY">Normal</small></span>
               <span id="cdStY" class="cal-res">Not tested</span><button id="calTestY">Test</button></div>
             <div class="cal-ans" id="calAnsY" hidden><button id="calOkY">Motor tilted to +Y</button><button id="calFlipY">Tilted to −Y</button><button id="calSwapY">X servo moved</button></div>
             <p class="cal-note" id="cdNoteY"></p>

@@ -6,12 +6,12 @@
 // commanded angle on a wall 1000 mm from the pivot; laser_log.py turns the marks into angles.
 //
 // It uses the flight firmware's calibration: the Config saved in EEPROM by the visualizer's
-// Calibrate → Save (centres, directions, linkage ratio, D9/D10 swap), or the flight DEFAULTS if
+// Calibrate → Save (centres, directions, linkage ratio, D6/D7 swap), or the flight DEFAULTS if
 // nothing is saved. This sketch only READS the EEPROM, so re-flashing nano_tvc.ino afterwards
 // finds the calibration untouched.
 //
-// Axes as in the flight code: X = the X servo (D9), tilts the nozzle toward ±X (drawing pivot
-// axis Y, inner gimbal); Y = the Y servo (D10), tilts it toward ±Y (pivot axis X, motor tube).
+// Axes as in the flight code: X = the X servo (D6), tilts the nozzle toward ±X (drawing pivot
+// axis Y, inner gimbal); Y = the Y servo (D7), tilts it toward ±Y (pivot axis X, motor tube).
 //
 // Serial Monitor at 115200, newline. Commands (case-insensitive), all in GIMBAL degrees:
 //   x <deg> | y <deg>      move that axis, the other stays put        -> OK X=<deg> Y=<deg>
@@ -29,8 +29,8 @@ const char TEST_VERSION[] = "1.0.0";
 // FLIGHT CONVERSION — copied from firmware/nano_tvc/nano_tvc.ino v1.8.0. Keep identical.
 // If the flight code changes any of this (or the Config struct / CFG_MAGIC), change it here.
 // ======================================================================================
-const int X_SERVO_PIN = 9;
-const int Y_SERVO_PIN = 10;
+const int X_SERVO_PIN = 6;                  // v1.16.2: was D9 (D10 gave no signal on the rig Nano)
+const int Y_SERVO_PIN = 7;                  // v1.16.2: was D10
 const int   X_CENTER = 90, Y_CENTER = 90;   // default servo centres (deg)
 const int   X_DIR = 1, Y_DIR = 1;           // default directions (±1)
 const float SERVO_PER_GIMBAL = 4.0;         // default linkage ratio: servo deg per gimbal deg

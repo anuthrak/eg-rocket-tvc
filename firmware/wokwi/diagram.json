@@ -15,10 +15,10 @@
     [ "imu:SDA", "nano:A4", "green", [] ],
     [ "imu:SCL", "nano:A5", "blue", [] ],
 
-    [ "servoX:PWM", "nano:9", "orange", [] ],
+    [ "servoX:PWM", "nano:6", "orange", [] ],
     [ "servoX:GND", "nano:GND.1", "black", [] ],
 
-    [ "servoY:PWM", "nano:10", "yellow", [] ],
+    [ "servoY:PWM", "nano:7", "yellow", [] ],
     [ "servoY:GND", "nano:GND.1", "black", [] ],
 
     [ "esc:PWM", "nano:3", "white", [] ],

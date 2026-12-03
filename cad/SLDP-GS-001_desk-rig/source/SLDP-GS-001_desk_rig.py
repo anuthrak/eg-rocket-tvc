@@ -1,10 +1,15 @@
 """
-SLDP-GS-001  Desk rig, Rev C: 2-axis gimbal (nested rings) that holds the SLDP-ST-008 rocket by its CG, cantilevered
+SLDP-GS-001  Desk rig, Rev D: 2-axis gimbal (nested rings) that holds the SLDP-ST-008 rocket by its CG, cantilevered
 off the desk edge on an arm, so the TVC can be tested in closed loop with the rocket free in pitch + yaw and roll locked.
 
 RIG FRAME (all coordinates here): origin = pivot point (both gimbal axes cross here), z up along the rocket axis at
 neutral, +x = rocket 0 deg (= TVC gimbal axis X), +y = rocket 90 deg (avionics bay door side). Rocket tail z = -P_Z.
 Desk top at z = -DESK_H, desk edge at x = -REACH (the arm runs along -x onto the desk).
+
+Rev D (2026-12-02): ball-bearing pivots. A 683ZZ (3 x 7 x 3) is pressed into the INNER part of each pivot (collar posts,
+middle-ring outer bosses) and the M3 x 12 tip runs through its bore; the inner race stays still on the screw, the outer race
+turns with the inner part. A printed spacer ring (item 14) between the outer part and the inner race sets the axial play.
+Middle ring bottom 1.5 lower (3 mm wall under the bearing). New: pocket-fit coupon (item 0B). Everything else as Rev C.
 
 Rev C (2026-11-22) changes the part that holds the rocket and the pivots:
   COLLAR (item 1)       ONE printed part: a clamp band in two halves joined by a print-in-place hinge at 90 deg and
@@ -65,6 +70,12 @@ HOLE    = 3.4                     # free hole (axle tip / clearance)
 PILOT   = 2.5                     # printed pilot for an M3 to cut its own thread
 CBORE   = 6.2                     # counterbore for an M3 socket head (dia 5.5) + hex key
 SCREW_L, ENGAGE = 12.0, 6.5       # all pivot screws M3 x 12: 6.5 thread engagement, 5.5 tip = axle
+# ---- Rev D: bearing pivots
+BRG_d, BRG_D, BRG_B = 3.0, 7.0, 3.0      # 683ZZ bore, OD, width
+BRG_FIT = 7.0                     # printed pocket dia (light press); set from the item 0B coupon (6.9 / 7.0 / 7.1)
+RELIEF_D, RELIEF_T = 5.2, 0.4     # pocket floor relief: the floor touches the outer race only
+SP_ID, SP_OD, SP_T = 3.3, 4.4, 0.85      # item 14 spacer ring: touches the inner race only (683 inner-race land ~4.4-4.6)
+MR_DROP = 1.5                     # middle ring bottom lowered: 3 mm wall under the outer-axis bearings
 ARM_W, ARM_Z = 24.0, (-5.0, 25.0) # arm box: width, z range
 FL      = (-115.0, 5.0)           # flange joint plane x, flange thickness (each side)
 FL_W, FL_Z = 40.0, (-5.0, 30.0)
@@ -174,6 +185,8 @@ def collar():
     for sx in (1, -1):
         p = box(x_post0, x_post1, -POST_W / 2, POST_W / 2, z0, POST_TOP)
         p = p.cut(cyl_x(HOLE / 2, x_post0 - 1, x_post1 + 1, 0, 0))                 # axle hole (screw tip)
+        p = p.cut(cyl_x(BRG_FIT / 2, x_post1 - BRG_B, x_post1 + 1, 0, 0))           # Rev D: 683ZZ pocket, outer face
+        p = p.cut(cyl_x(RELIEF_D / 2, x_post1 - BRG_B - RELIEF_T, x_post1 - BRG_B + 0.01, 0, 0))   # floor relief
         p = p.union(cyl_x(PEG_D / 2, x_post1 - 0.01, x_post1 + PEG_L, 0, PEG_R))    # stop peg
         p = p.cut(box(x_post0 + 2.0, x_post0 + 4.2, -POST_W / 2 - 1, POST_W / 2 + 1, TIE_Z - 2.25, TIE_Z + 2.25))  # zip-tie slot
         for sy in (1, -1):                                                          # side-weight pilots at pivot height
@@ -217,13 +230,14 @@ def knob():
 # ---------------- item 3: middle ring ----------------
 def middle_ring():
     r0, r1, h = MR
-    m = annulus(r0, r1, -h / 2, h / 2)
+    zb = BOSS_Z[0] - MR_DROP                                                        # Rev D: bottom 1.5 lower
+    m = annulus(r0, r1, -h / 2 - MR_DROP, h / 2)
     for sx in (1, -1):                                                              # inner bosses (axis x)
         x0, x1 = (x_mb, r0 + 1) if sx > 0 else (-r0 - 1, -x_mb)
-        m = m.union(box(x0, x1, -8, 8, *BOSS_Z))
+        m = m.union(box(x0, x1, -8, 8, zb, BOSS_Z[1]))
     for sy in (1, -1):                                                              # outer bosses (axis y)
         y0, y1 = (r1 - 1, y_mb) if sy > 0 else (-y_mb, -r1 + 1)
-        m = m.union(box(-8, 8, y0, y1, *BOSS_Z))
+        m = m.union(box(-8, 8, y0, y1, zb, BOSS_Z[1]))
     xh = x_mb + ENGAGE                                                              # head seat
     for sx in (1, -1):                                                              # inner-axis screws thread in from outside
         a, b = (xh, r1 + 1) if sx > 0 else (-r1 - 1, -xh)
@@ -231,6 +245,11 @@ def middle_ring():
         a, b = (x_mb - 0.1, xh + 0.1) if sx > 0 else (-xh - 0.1, -x_mb + 0.1)
         m = m.cut(cyl_x(PILOT / 2, a, b, 0, 0))
     m = m.cut(cyl_y(HOLE / 2, -y_mb - 1, y_mb + 1, 0, 0))                           # free holes for the outer-axis tips
+    for sy in (1, -1):                                                              # Rev D: 683ZZ pockets, outer faces
+        a, b = (y_mb - BRG_B, y_mb + 1) if sy > 0 else (-y_mb - 1, -y_mb + BRG_B)
+        m = m.cut(cyl_y(BRG_FIT / 2, a, b, 0, 0))
+        a, b = (y_mb - BRG_B - RELIEF_T, y_mb - BRG_B + 0.01) if sy > 0 else (-y_mb + BRG_B - 0.01, -y_mb + BRG_B + RELIEF_T)
+        m = m.cut(cyl_y(RELIEF_D / 2, a, b, 0, 0))
     m = m.cut(arc_slot_x(x_mb, SLOT_D, 1))                                          # stop slots for the post pegs
     m = m.cut(arc_slot_x(x_mb, SLOT_D, 1).rotate((0, 0, 0), (0, 0, 1), 180))
     for sy in (1, -1):                                                              # pegs for the outer stops
@@ -280,6 +299,33 @@ def outer_ring():
     o = o.union(sad)
     return o
 
+# ---------------- Rev D: item 13 bearing (purchased, model only), item 14 spacer, item 0B coupon ----------------
+def bearing(axis_dir=(1, 0, 0), face=(0, 0, 0)):
+    """683ZZ, simplified (outer race, shields, inner race), face = outer side of the bearing, axis_dir points INTO the part."""
+    pl = cq.Plane(origin=face, xDir=(0, 0, 1) if abs(axis_dir[2]) < 0.5 else (1, 0, 0), normal=axis_dir)
+    W = cq.Workplane(pl)
+    outer = W.circle(BRG_D / 2).circle(BRG_D / 2 - 0.6).extrude(BRG_B)
+    inner = W.circle(BRG_d / 2 + 0.6).circle(BRG_d / 2).extrude(BRG_B)
+    shields = W.workplane(offset=0.15).circle(BRG_D / 2 - 0.6).circle(BRG_d / 2 + 0.8).extrude(BRG_B - 0.3)
+    return outer.union(inner).union(shields)
+
+def spacer():
+    """Item 14: printed spacer ring, axis z, 0..SP_T."""
+    return cq.Workplane('XY').circle(SP_OD / 2).circle(SP_ID / 2).extrude(SP_T)
+
+def coupon():
+    """Item 0B: 3 pockets dia 6.9 / 7.0 / 7.1 x 3 (+ relief, dia 3.4 thru) in a 42 x 14 x 8 bar, 1-3 dimples mark them.
+    Press a bearing into each by thumb: use the one that holds it without cracking for BRG_FIT."""
+    b = cq.Workplane('XY').box(42, 14, 8, centered=(True, True, False))
+    for i, d in enumerate((6.9, 7.0, 7.1)):
+        x = -13 + 13 * i
+        b = b.cut(cq.Workplane('XY').workplane(offset=8 - BRG_B).center(x, 0).circle(d / 2).extrude(BRG_B + 1))
+        b = b.cut(cq.Workplane('XY').workplane(offset=8 - BRG_B - RELIEF_T).center(x, 0).circle(RELIEF_D / 2).extrude(RELIEF_T + 0.01))
+        b = b.cut(cq.Workplane('XY').workplane(offset=-1).center(x, 0).circle(HOLE / 2).extrude(10))
+        for k in range(i + 1):                                                      # 1, 2, 3 dimples on the side
+            b = b.cut(cq.Workplane('XZ').workplane(offset=8).center(x - 2.5 * i + 5 * k, 4).circle(0.8).extrude(1.0))
+    return b
+
 # ---------------- item 5: arm ----------------
 def arm():
     x0, x1 = BASE_X[0], FL[0]
@@ -313,12 +359,16 @@ def hardware():
     hw['rocket'] = [cyl_x(rh, SPLIT_GAP / 2 + LUG_T[0], SPLIT_GAP / 2 + LUG_T[0] + hh, -SCREW_R, zm), kn]
     hw['middle'] = [cyl_x(rh, xh, xh + hh, 0, 0), cyl_x(rh, -xh - hh, -xh, 0, 0)]
     hw['outer'] = [cyl_y(rh, yh, yh + hh, 0, 0), cyl_y(rh, -yh - hh, -yh, 0, 0)]
+    # Rev D: bearings ride with the INNER part (collar posts / middle ring), spacers sit on the screws
+    hw['rocket'] += [bearing((-1, 0, 0), (x_post1, 0, 0)), bearing((1, 0, 0), (-x_post1, 0, 0))]
+    hw['middle'] += [bearing((0, -1, 0), (0, y_mb, 0)), bearing((0, 1, 0), (0, -y_mb, 0))]
     return hw
 
 def parts():
     a, b = collar()
     return {'1_collar': a.union(b), '1_collar_half_a': a, '1_collar_half_b': b, '2_knob': knob(), '0_hinge_test': hinge_test(),
-            '3_middle_ring': middle_ring(), '4_outer_ring': outer_ring(), '5_arm': arm(), '6_base': base()}
+            '3_middle_ring': middle_ring(), '4_outer_ring': outer_ring(), '5_arm': arm(), '6_base': base(),
+            '14_spacer': spacer(), '0B_bearing_coupon': coupon(), '13_bearing_683zz': bearing()}
 
 PRINT = {  # part -> rotation to lay it flat for printing (axis, deg), notes
     '1_collar': (None, 'band on the bed, posts up, hinge prints in place; no supports'),
@@ -328,10 +378,13 @@ PRINT = {  # part -> rotation to lay it flat for printing (axis, deg), notes
     '4_outer_ring': (None, 'flat on the bed'),
     '5_arm': (None, 'flat on the bed, 4 walls, 40% infill'),
     '6_base': (None, 'flat on the bed'),
+    '14_spacer': (None, 'flat; print 6 (4 + 2 spare), 0.15 layers if you can'),
+    '0B_bearing_coupon': (((1, 0, 0), 90), 'on its side: pockets horizontal, the same way they print on items 1 and 3; print it first'),
 }
 
 FILE_NAMES = {'0_hinge_test': '0-hinge-test-coupon', '1_collar': '1-collar', '2_knob': '2-clamp-knob', '3_middle_ring': '3-middle-ring',
-              '4_outer_ring': '4-outer-ring', '5_arm': '5-arm', '6_base': '6-base'}
+              '4_outer_ring': '4-outer-ring', '5_arm': '5-arm', '6_base': '6-base', '14_spacer': '14-spacer-ring',
+              '0B_bearing_coupon': '0B-bearing-pocket-coupon'}
 
 def clean_stl(path):
     """Re-save through manifold3d (if installed) so the float32 STL stays watertight for the slicer."""

@@ -3,6 +3,10 @@
 Visualizer and repo versions are tagged `vX.Y.Z`. Firmware versions (`FW_VERSION`, printed at boot) are noted per entry.
 
 ## [Unreleased]
+Firmware v1.16.2 (reflash needed).
+
+### Changed
+- **Servo pins moved to D6 (X) and D7 (Y)** (firmware v1.16.2, also the CT-1 sketch and the Wokwi wiring): D10 gave no signal on the rig Nano. Move the X servo signal from D9 to D6 and the Y servo signal from D10 to D7. The Calibrate pin labels say D6 / D7. `SET SWAP` still swaps the two roles.
 
 ## [3.1.0] – 2026-11-30
 Firmware v1.16.1 (reflash needed).

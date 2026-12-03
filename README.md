@@ -63,7 +63,7 @@ CHANGELOG.md                     what changed in each version
 
 Everything needed to build it is in [releases/batch-001_2026-10-30](releases/batch-001_2026-10-30): drawings, STLs with the print list and settings, and STEP files. Parts and prices: [docs/bom.md](docs/bom.md).
 
-**Axes** (same in the drawings, firmware and visualizer): z = rocket axis, +X = toward the two M3 screws that hold the TVC mount (body 0°), +Y a quarter turn from there. The **X servo (D9)** tilts the nozzle toward ±X, so it drives the inner gimbal (drawing pivot axis Y); the **Y servo (D10)** drives the motor tube (pivot axis X).
+**Axes** (same in the drawings, firmware and visualizer): z = rocket axis, +X = toward the two M3 screws that hold the TVC mount (body 0°), +Y a quarter turn from there. The **X servo (D6)** tilts the nozzle toward ±X, so it drives the inner gimbal (drawing pivot axis Y); the **Y servo (D7)** drives the motor tube (pivot axis X).
 
 To regenerate the CAD: `pip install cadquery trimesh shapely rtree scipy matplotlib numpy`, run the two models (`cad/ST-005_rocket-body/SLDP-ST-005_rocket-body.py`, `cad/AV-001_avionic-sled/SLDP-AV-001_avionic-sled.py`), then any `*_drawing.py`. Outputs are written next to each script.
 
@@ -86,7 +86,7 @@ In the visualizer: **Connect Arduino → Tests → Calibrate**. Five steps, appl
 1. **Centre:** nudge each servo until the motor mount is dead straight (refit the horn one spline over if it's way off).
 2. **Level:** rocket upright and still → Set level. Finds which way the sensor faces and trims it to read 0°.
 3. **Sensor:** tilt the top toward +X, then +Y. If the sensor is turned on its mount, firmware v1.3.0 corrects it for you.
-4. **Direction:** Test moves a servo the way the controller would for a lean toward +X/+Y; the top of the motor should tilt toward that side. Answer what you saw and it flips the direction or swaps the D9/D10 roles for you.
+4. **Direction:** Test moves a servo the way the controller would for a lean toward +X/+Y; the top of the motor should tilt toward that side. Answer what you saw and it flips the direction or swaps the D6/D7 roles for you.
 5. **Save:** check the linkage ratio of each servo (servo degrees per gimbal degree, about 4–7; X and Y are set separately from firmware v1.11.0, and a laser helper measures each), then write everything to the Nano's EEPROM.
 
 **System check:** Tests → **System check** runs every part in about 5 minutes with nothing rewired (IMU on its breadboard, EDF clamped to the desk): link, IMU, servos, control loop, motor at 10/20/30 %, motor + servos, and the Space and 25° tilt cut-outs. Pass / Check / Fail per step and a CSV. Run it before each session.
